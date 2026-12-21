@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="매일의 스타일을 발견하는 VIBE-FASHION 데모 쇼핑몰">
+  <title>{% block title %}VIBE-FASHION{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container d-flex align-items-center justify-content-between py-4" aria-label="메인 메뉴">
+      <a class="brand" href="{{ url_for('shop.index') }}">VIBE<span>-</span>FASHION</a>
+      <div class="d-flex align-items-center gap-4">
+        <a class="nav-link" href="{{ url_for('shop.index') }}#products">컬렉션</a>
+        <a class="nav-link" href="{{ url_for('shop.cart') }}">장바구니 <span class="cart-count">{{ cart_count }}</span></a>
+      </div>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <strong>VIBE-FASHION</strong>
+      <span>일상에 어울리는 나만의 분위기 · 데모 쇼핑몰</span>
+    </div>
+  </footer>
+</body>
+</html>

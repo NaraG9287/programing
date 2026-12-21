@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}주문 완료 | VIBE-FASHION{% endblock %}
+{% block content %}
+<section class="container inner-page empty-state">
+  <p class="eyebrow">DEMO ORDER COMPLETE</p>
+  <h1 class="page-title">데모 주문이 완료되었습니다!</h1>
+  <p>주문 금액 {{ "{:,}".format(total) }}원 · 실제 결제는 진행되지 않았습니다.</p>
+  <a class="btn btn-dark px-4 py-3" href="{{ url_for('shop.index') }}">계속 쇼핑하기</a>
+</section>
+{% endblock %}

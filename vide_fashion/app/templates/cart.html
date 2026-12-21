@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}장바구니 | VIBE-FASHION{% endblock %}
+{% block content %}
+<section class="container inner-page">
+  <p class="eyebrow">YOUR SELECTION</p>
+  <h1 class="page-title">장바구니</h1>
+  {% if items %}
+    <div class="cart-list">
+      {% for item in items %}
+      <div class="cart-row">
+        <div><strong>{{ item.product.name }}</strong><p class="text-secondary mb-0">{{ "{:,}".format(item.product.price) }}원 · {{ item.quantity }}개</p></div>
+        <strong>{{ "{:,}".format(item.product.price * item.quantity) }}원</strong>
+        <form method="post" action="{{ url_for('shop.remove_from_cart') }}">
+          <input type="hidden" name="product_id" value="{{ item.id }}">
+          <button class="btn btn-outline-dark btn-sm" type="submit">삭제</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="cart-summary">
+      <div class="d-flex justify-content-between mb-3"><span>상품 금액</span><strong>{{ "{:,}".format(total) }}원</strong></div>
+      <div class="d-flex justify-content-between mb-3"><span>배송비</span><span>무료</span></div>
+      <div class="d-flex justify-content-between summary-total"><strong>총 결제 금액</strong><strong>{{ "{:,}".format(total) }}원</strong></div>
+      <form method="post" action="{{ url_for('shop.checkout') }}">
+        <button class="btn btn-dark w-100 mt-4 py-3" type="submit">데모 주문하기</button>
+      </form>
+      <p class="demo-note mb-0">실제 결제는 진행되지 않습니다.</p>
+    </div>
+  {% else %}
+    <div class="empty-state"><h2>장바구니가 비어 있어요</h2><p>마음에 드는 상품을 담아보세요.</p><a class="btn btn-dark px-4 py-3" href="{{ url_for('shop.index') }}">상품 둘러보기</a></div>
+  {% endif %}
+</section>
+{% endblock %}

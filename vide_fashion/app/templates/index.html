@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <p class="eyebrow">YOUR EVERYDAY, YOUR VIBE</p>
+      <h1>나다운 순간을<br>입는 방법.</h1>
+      <p class="hero-description">매일의 옷장에 새로운 영감을.<br>편안함과 스타일을 함께 만나보세요.</p>
+      <a class="btn btn-dark hero-button" href="#products">컬렉션 둘러보기 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-note" aria-hidden="true"><span>THE DAILY EDIT</span><strong>01 / 04</strong></div>
+  </div>
+</section>
+
+<section id="products" class="container products-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">CURATED FOR YOU</p><h2>지금 주목할 아이템</h2></div>
+    <p class="section-caption">매일 손이 가는, 우리의 셀렉션</p>
+  </div>
+  <div class="row g-3 g-lg-4">
+    {% for product_id, product in products.items() %}
+    <div class="col-6 col-lg-3">
+      <article class="product-card">
+        <div class="product-image">
+          <img src="https://picsum.photos/seed/{{ product.image }}/600/750" alt="{{ product.name }} 예시 이미지" loading="lazy">
+          <span class="product-number">0{{ loop.index }}</span>
+        </div>
+        <div class="product-details">
+          <p class="product-category">{{ product.category }}</p>
+          <h3>{{ product.name }}</h3>
+          <p class="product-price">{{ "{:,}".format(product.price) }}원</p>
+          <form method="post" action="{{ url_for('shop.add_to_cart') }}">
+            <input type="hidden" name="product_id" value="{{ product_id }}">
+            <button type="submit" class="btn product-button">장바구니에 담기 <span aria-hidden="true">+</span></button>
+          </form>
+        </div>
+      </article>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="demo-note">상품 및 이미지는 화면 구성을 위한 예시입니다.</p>
+</section>
+{% endblock %}
