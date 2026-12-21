@@ -4,9 +4,9 @@
   <div class="container hero-inner">
     <div class="hero-content">
       <p class="eyebrow">YOUR EVERYDAY, YOUR VIBE</p>
-      <h1>나다운 순간을<br>입는 방법.</h1>
+      <h1>당신의 일상을<br>스타일리시하게</h1>
       <p class="hero-description">매일의 옷장에 새로운 영감을.<br>편안함과 스타일을 함께 만나보세요.</p>
-      <a class="btn btn-dark hero-button" href="#products">컬렉션 둘러보기 <span aria-hidden="true">↗</span></a>
+      <a class="btn hero-button" href="#products">지금 쇼핑하기 <span aria-hidden="true">↗</span></a>
     </div>
     <div class="hero-note" aria-hidden="true"><span>THE DAILY EDIT</span><strong>01 / 04</strong></div>
   </div>
@@ -17,13 +17,16 @@
     <div><p class="eyebrow">CURATED FOR YOU</p><h2>지금 주목할 아이템</h2></div>
     <p class="section-caption">매일 손이 가는, 우리의 셀렉션</p>
   </div>
-  <div class="row g-3 g-lg-4">
+  <div class="product-grid">
     {% for product_id, product in products.items() %}
-    <div class="col-6 col-lg-3">
+    <div>
       <article class="product-card">
         <div class="product-image">
           <img src="https://picsum.photos/seed/{{ product.image }}/600/750" alt="{{ product.name }} 예시 이미지" loading="lazy">
           <span class="product-number">0{{ loop.index }}</span>
+          {% if product.discount %}
+          <span class="discount-badge">{{ product.discount }}% 할인</span>
+          {% endif %}
         </div>
         <div class="product-details">
           <p class="product-category">{{ product.category }}</p>
