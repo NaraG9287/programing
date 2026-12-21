@@ -1,5 +1,5 @@
 ## 기술 스택
-- **Language**: Python 3.13
+- **Language**: Python 3.15
 - **Framework**: Flask 3.1.0
 - **Database / Backend**: Supabase
 - **Frontend / Styling**: Bootstrap 5.3
