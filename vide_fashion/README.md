@@ -14,7 +14,7 @@ Copy-Item .env.example .env
 python run.py
 ```
 
-브라우저에서 http://127.0.0.1:8000 을 엽니다. Bootstrap과 예시 이미지를 불러오려면 인터넷 연결이 필요합니다.
+브라우저에서 http://127.0.0.1:8080 을 엽니다. Bootstrap과 예시 이미지를 불러오려면 인터넷 연결이 필요합니다.
 
 쇼핑몰을 실행할 때는 `tests/test_shop.py`가 아니라 `run.py`를 실행하세요. 테스트 파일은 아래 테스트 명령으로 실행합니다.
 
