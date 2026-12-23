@@ -13,9 +13,9 @@ python -m pip install -r requirements.txt
 python run.py
 ```
 
-설치 후 Windows에서는 프로젝트 폴더의 `run.bat`을 실행할 수도 있습니다.
+설치 후 Windows에서는 프로젝트 폴더의 `run.bat`을 실행할 수 있습니다. 서버가 시작되면 브라우저에서 http://127.0.0.1:8080 을 자동으로 엽니다.
 
-프로젝트 폴더의 `.env`에 `SUPABASE_URL`과 `SUPABASE_PUBLISHABLE_KEY`를 설정하세요. Supabase의 `products` 테이블에 대한 공개 조회 권한이 필요합니다. 브라우저에서 http://127.0.0.1:8080 을 엽니다. 상품, Bootstrap과 이미지를 불러오려면 인터넷 연결이 필요합니다.
+프로젝트 폴더의 `.env`에 `SUPABASE_URL`과 `SUPABASE_PUBLISHABLE_KEY`를 설정하세요. Supabase의 `products` 테이블에 대한 공개 조회 권한이 필요합니다. 상품, Bootstrap과 이미지를 불러오려면 PC가 인터넷에 연결되어 있어야 합니다.
 
 쇼핑몰을 실행할 때는 `tests/test_shop.py`가 아니라 `run.py`를 실행하세요. 테스트 파일은 아래 테스트 명령으로 실행합니다.
 
