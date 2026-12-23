@@ -8,8 +8,12 @@
     <div class="cart-list">
       {% for item in items %}
       <div class="cart-row">
+        {% if item.available %}
         <div><strong>{{ item.product.name }}</strong><p class="text-secondary mb-0">{{ "{:,}".format(item.product.price) }}원 · {{ item.quantity }}개</p></div>
         <strong>{{ "{:,}".format(item.product.price * item.quantity) }}원</strong>
+        {% else %}
+        <div><strong>판매 중지된 상품</strong><p class="text-secondary mb-0">주문하려면 삭제해 주세요.</p></div>
+        {% endif %}
         <form method="post" action="{{ url_for('shop.remove_from_cart') }}">
           <input type="hidden" name="product_id" value="{{ item.id }}">
           <button class="btn btn-outline-dark btn-sm" type="submit">삭제</button>
@@ -22,7 +26,7 @@
       <div class="d-flex justify-content-between mb-3"><span>배송비</span><span>무료</span></div>
       <div class="d-flex justify-content-between summary-total"><strong>총 결제 금액</strong><strong>{{ "{:,}".format(total) }}원</strong></div>
       <form method="post" action="{{ url_for('shop.checkout') }}">
-        <button class="btn btn-dark w-100 mt-4 py-3" type="submit">데모 주문하기</button>
+        <button class="btn btn-dark w-100 mt-4 py-3" type="submit" {% if has_unavailable %}disabled{% endif %}>데모 주문하기</button>
       </form>
       <p class="demo-note mb-0">실제 결제는 진행되지 않습니다.</p>
     </div>

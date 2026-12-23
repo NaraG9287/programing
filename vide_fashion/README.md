@@ -1,6 +1,6 @@
 # VIBE-FASHION
 
-Python 3.15와 Flask로 만든 데모 패션 쇼핑몰입니다. 상품 이미지와 주문은 예시이며, 실제 결제나 Supabase 연동은 제공하지 않습니다.
+Python 3.15와 Flask로 만든 데모 패션 쇼핑몰입니다. 상품은 Supabase에서 조회하며 주문은 데모이므로 실제 결제는 진행되지 않습니다.
 
 ## 실행 방법 (Windows)
 
@@ -10,11 +10,12 @@ Python 3.15와 Flask로 만든 데모 패션 쇼핑몰입니다. 상품 이미�
 py -3.15 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-Copy-Item .env.example .env
 python run.py
 ```
 
-브라우저에서 http://127.0.0.1:8080 을 엽니다. Bootstrap과 예시 이미지를 불러오려면 인터넷 연결이 필요합니다.
+설치 후 Windows에서는 프로젝트 폴더의 `run.bat`을 실행할 수도 있습니다.
+
+프로젝트 폴더의 `.env`에 `SUPABASE_URL`과 `SUPABASE_PUBLISHABLE_KEY`를 설정하세요. Supabase의 `products` 테이블에 대한 공개 조회 권한이 필요합니다. 브라우저에서 http://127.0.0.1:8080 을 엽니다. 상품, Bootstrap과 이미지를 불러오려면 인터넷 연결이 필요합니다.
 
 쇼핑몰을 실행할 때는 `tests/test_shop.py`가 아니라 `run.py`를 실행하세요. 테스트 파일은 아래 테스트 명령으로 실행합니다.
 

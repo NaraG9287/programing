@@ -18,22 +18,18 @@
     <p class="section-caption">매일 손이 가는, 우리의 셀렉션</p>
   </div>
   <div class="product-grid">
-    {% for product_id, product in products.items() %}
+    {% for product in products %}
     <div>
       <article class="product-card">
         <div class="product-image">
-          <img src="https://picsum.photos/seed/{{ product.image }}/600/750" alt="{{ product.name }} 예시 이미지" loading="lazy">
+          <img src="{{ product.thumbnail_url }}" alt="{{ product.name }}" loading="lazy">
           <span class="product-number">0{{ loop.index }}</span>
-          {% if product.discount %}
-          <span class="discount-badge">{{ product.discount }}% 할인</span>
-          {% endif %}
         </div>
         <div class="product-details">
-          <p class="product-category">{{ product.category }}</p>
           <h3>{{ product.name }}</h3>
-          <p class="product-price">{{ "{:,}".format(product.price) }}원</p>
+          <p class="product-price">{{ product.formatted_price }}</p>
           <form method="post" action="{{ url_for('shop.add_to_cart') }}">
-            <input type="hidden" name="product_id" value="{{ product_id }}">
+            <input type="hidden" name="product_id" value="{{ product.id }}">
             <button type="submit" class="btn product-button">장바구니에 담기 <span aria-hidden="true">+</span></button>
           </form>
         </div>
@@ -41,6 +37,6 @@
     </div>
     {% endfor %}
   </div>
-  <p class="demo-note">상품 및 이미지는 화면 구성을 위한 예시입니다.</p>
+  <p class="demo-note">주문은 데모이며 실제 결제는 진행되지 않습니다.</p>
 </section>
 {% endblock %}
